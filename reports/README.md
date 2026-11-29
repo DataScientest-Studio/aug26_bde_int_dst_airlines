@@ -19,7 +19,10 @@ Read them in this order:
 5. [Ingestion and normalisation pipeline](ingestion_normalisation.md)  
    Describes raw-snapshot registration, normalisation, transactions, batching,
    idempotency, and recovery.
-6. [Lessons learned](lessons_learned.md)  
+6. [Backend API and Machine Learning Model](backend_and_ml.md)  
+   Describes the FastAPI backend architecture, PyPika query building, 
+   response models, and the machine learning model.
+7. [Lessons learned](lessons_learned.md)  
    Summarises operational and design lessons from implementing and running the
    pipeline.
 
