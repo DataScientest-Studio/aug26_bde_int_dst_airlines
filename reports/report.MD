@@ -77,6 +77,24 @@ reports/database_documentation.md:
 reports/figures/er_diagram.png:
   - The visual Entity-Relationship
 
+src/features/dashboard:
+ - the dashboard of the project, built with Dash and Plotly. Start it with `python main.py` in this folder (the API must run first).
+
+src/features/dashboard/main.py:
+ - starts the dashboard (not the same as the main.py in the root).
+
+src/features/dashboard/app.py:
+ - creates the Dash app and the layout.
+
+src/features/dashboard/callbacks.py:
+ - logic of dashboard and reacts to user actions . exp:  filters and clicks in the table.
+
+src/features/dashboard/data.py:
+ - gets the flight and weather data from our API.
+
+src/features/dashboard/components:
+ - the parts of the page: header with filters, KPI Box, table and detail box.
+
 ## API evaluation and source selection
 
 The original concept required both live aircraft positions and scheduled-flight data.
@@ -125,3 +143,13 @@ normaliser is currently active.
 
 The project consequently focuses on observed air traffic around airports,
 rather than on a complete timetable or a commercial flight-tracking service.
+
+## Dashboard
+
+The dashboard shows the aircraft around one airport on one day, with the local
+weather. You can filter by airport, date, time and callsign, and click a flight
+to see its details. All data come from our API (`/get_flight_list`), which also
+does the filtering.
+
+Known issues: the time filter uses UTC, but the table shows local time. On very
+busy days the database can return an error.
